@@ -643,57 +643,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------------- Saatler & Konum ---------------- */}
-      <section id="saatler" className="relative border-t border-line bg-charcoal">
-        <div className="mx-auto max-w-6xl px-6 py-20 md:py-28 grid md:grid-cols-2 gap-14">
-          <div data-reveal>
-            <p className="eyebrow">Saatler</p>
-            <h2
-              className="font-display font-light mt-4"
-              style={{ fontSize: "clamp(1.8rem, 4.5vw, 2.6rem)" }}
-            >
-              Ne zaman uğrayabilirsin
-            </h2>
-            <div className="mt-8 space-y-4">
-              {hours.map((h) => (
-                <div key={h.day} className="flex items-baseline">
-                  <span className="text-cream">{h.day}</span>
-                  <span className="leader" />
-                  <span className="font-mono text-brass-bright tabular-nums">
-                    {h.time}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div data-reveal style={{ transitionDelay: "0.12s" }}>
-            <p className="eyebrow">Konum</p>
-            <h2
-              className="font-display font-light mt-4"
-              style={{ fontSize: "clamp(1.8rem, 4.5vw, 2.6rem)" }}
-            >
-              Bizi bul
-            </h2>
-            <address className="mt-8 not-italic text-muted leading-relaxed">
-              [ Sokak adı ve numara ]
-              <br />
-              [ Mahalle, İlçe / Şehir ]
-              <br />
-              <a href="tel:+900000000000" className="text-cream hover:text-brass-bright transition-colors">
-                +90 (000) 000 00 00
-              </a>
-            </address>
-            <div className="mt-6 h-40 rounded-sm border border-line bg-panel flex items-center justify-center">
-              <span className="font-mono text-[0.68rem] uppercase tracking-[0.24em] text-muted">
-                [ harita yer tutucu ]
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ---------------- İletişim ---------------- */}
+      {/* ---------------- İletişim (adres, saatler, harita) ---------------- */}
       <section id="iletisim" className="relative border-t border-line overflow-hidden">
         <div className="glow bg-brass" style={{ width: 420, height: 420, top: -160, left: "50%", transform: "translateX(-50%)", opacity: 0.35 }} />
         <div
@@ -724,6 +674,22 @@ export default function Home() {
             >
               0542 897 24 25
             </a>
+          </div>
+
+          {/* Saatler */}
+          <div className="mt-10 mx-auto max-w-sm text-left">
+            <p className="eyebrow text-center">Saatler</p>
+            <div className="mt-5 space-y-3">
+              {hours.map((h) => (
+                <div key={h.day} className="flex items-baseline">
+                  <span className="text-cream">{h.day}</span>
+                  <span className="leader" />
+                  <span className="font-mono text-brass-bright tabular-nums">
+                    {h.time}
+                  </span>
+                </div>
+              ))}
+            </div>
           </div>
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
