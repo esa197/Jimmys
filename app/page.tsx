@@ -283,9 +283,7 @@ const categories: Category[] = [
 ];
 
 const hours = [
-  { day: "Pazartesi – Perşembe", time: "17:00 – 01:00" },
-  { day: "Cuma – Cumartesi", time: "17:00 – 03:00" },
-  { day: "Pazar", time: "16:00 – 24:00" },
+  { day: "Her gün", time: "07:30 – 01:00" },
 ];
 
 /* Ana sayfadaki "Köşeden kareler" şeridi (public/gallery) */
@@ -297,7 +295,6 @@ const venueShots = [
 ];
 
 const ticker = [
-  "Bu akşam · Canlı caz 21:00",
   "Mutfak gece yarısına kadar açık",
   "Bar 01:00'e kadar",
   "Taze kavrulmuş kahve, her gün",
