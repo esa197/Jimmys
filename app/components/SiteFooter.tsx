@@ -29,7 +29,7 @@ export default function SiteFooter() {
         </nav>
 
         <p className="font-mono text-[0.68rem] uppercase tracking-[0.2em] text-muted text-center">
-          © MMXXIV Jimmy’s Corner
+          © MMXVIII Jimmy’s Corner
         </p>
       </div>
     </footer>

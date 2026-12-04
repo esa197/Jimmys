@@ -386,7 +386,7 @@ export default function Home() {
         <div className="glow bg-brass" style={{ width: 520, height: 520, top: -140, left: "50%", transform: "translateX(-50%)", opacity: 0.32 }} />
 
         <div className="relative mx-auto max-w-6xl px-6 pt-32 pb-32 md:pt-44 md:pb-44 text-center">
-          <p className="eyebrow reveal">Bar &amp; Bistro · Kuruluş MMXXIV</p>
+          <p className="eyebrow reveal">Bar &amp; Bistro · Kuruluş MMXVIII</p>
 
           <h1
             className="mt-8 flex justify-center reveal"
