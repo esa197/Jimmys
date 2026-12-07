@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import CafeMap, { DIRECTIONS_URL } from "./components/CafeMap";
 
 /* ----------------------------- İçerik (yer tutucu) ----------------------------- */
 
@@ -708,7 +709,7 @@ export default function Home() {
 
           {/* Harita */}
           <a
-            href="https://www.google.com/maps/dir/?api=1&destination=Jimmy%27s%20Corner%2C%20Cumhuriyet%20Cd.%20No%3A5%2C%20Tuzla%2C%20%C4%B0stanbul"
+            href={DIRECTIONS_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-6 inline-block font-mono text-[0.72rem] uppercase tracking-[0.2em] text-brass-bright hover:underline"
@@ -717,15 +718,7 @@ export default function Home() {
           </a>
 
           <div className="mt-8 overflow-hidden rounded-2xl border border-line">
-            <iframe
-              title="Jimmy's Coffee Corner — Konum"
-              src="https://maps.google.com/maps?q=Jimmy%27s%20Corner%2C%20Cumhuriyet%20Cd.%20No%3A5%2C%20Tuzla%2C%20%C4%B0stanbul&z=16&hl=tr&output=embed"
-              className="block w-full h-[320px] md:h-[420px]"
-              style={{ border: 0 }}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-            />
+            <CafeMap className="block w-full h-[320px] md:h-[420px]" />
           </div>
         </div>
       </section>

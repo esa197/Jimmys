@@ -318,3 +318,114 @@ body::before {
     display: none;
   }
 }
+
+/* ---- Konum haritası (Leaflet + OpenStreetMap, app/components/CafeMap.tsx) ---- */
+.cafe-map {
+  background: var(--charcoal);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  z-index: 0; /* Leaflet katmanları sabit üst menünün üstüne çıkmasın */
+}
+/* Açık renkli OSM karolarını sitenin espresso tonuna çevir (işaret etkilenmez) */
+.cafe-map .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.88) saturate(0.35) sepia(0.3);
+}
+/* Yüksek çözünürlüklü ekranlarda karolar arasında kalan 1 px'lik çizgiyi kapat:
+   karolar 1 px üst üste biner. Leaflet'in plus-lighter karışımı bu bindirmeyi
+   parlatıp filtrede siyah çizgiye çevirdiği için normal karışıma dönülür. */
+.cafe-map.leaflet-container img.leaflet-tile {
+  mix-blend-mode: normal;
+  width: 257px !important;
+  height: 257px !important;
+}
+.cafe-map .leaflet-container,
+.cafe-map.leaflet-container {
+  background: var(--charcoal);
+  font: inherit;
+}
+.cafe-map .cafe-map-pin {
+  background: none;
+  border: 0;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
+  transition: transform 0.2s ease;
+  transform-origin: 26px 62px;
+}
+.cafe-map .cafe-map-pin:hover {
+  transform: translateY(-3px);
+}
+.cafe-map .cafe-map-label {
+  background: rgba(14, 11, 8, 0.88);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--brass-bright);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.7rem;
+  box-shadow: none;
+}
+.cafe-map .cafe-map-label::before {
+  display: none;
+}
+.cafe-map .cafe-map-popup .leaflet-popup-content-wrapper,
+.cafe-map .cafe-map-popup .leaflet-popup-tip {
+  background: var(--panel);
+  color: var(--cream);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+.cafe-map .cafe-map-popup .leaflet-popup-content-wrapper {
+  border-radius: 14px;
+}
+.cafe-map .cafe-map-popup .leaflet-popup-content {
+  margin: 0.85rem 1rem;
+  display: grid;
+  gap: 0.3rem;
+  line-height: 1.4;
+}
+.cafe-map .cafe-map-popup-title {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+.cafe-map .cafe-map-popup-addr {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.cafe-map .cafe-map-popup-links {
+  display: flex;
+  gap: 0.9rem;
+  margin-top: 0.2rem;
+}
+.cafe-map .cafe-map-popup-links a {
+  color: var(--brass-bright);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.cafe-map .cafe-map-popup-links a:hover {
+  text-decoration: underline;
+}
+.cafe-map .leaflet-bar {
+  border: 1px solid var(--line-strong);
+  box-shadow: none;
+}
+.cafe-map .leaflet-bar a {
+  background: var(--panel);
+  color: var(--cream);
+  border-bottom-color: var(--line-strong);
+}
+.cafe-map .leaflet-bar a:hover {
+  background: var(--panel-2);
+  color: var(--brass-bright);
+}
+.cafe-map .leaflet-control-attribution {
+  background: rgba(14, 11, 8, 0.72);
+  color: var(--muted);
+  font-size: 0.62rem;
+}
+.cafe-map .leaflet-control-attribution a {
+  color: var(--brass);
+}
